@@ -9,7 +9,7 @@ import logging
 from html.parser import HTMLParser
 import torch
 import gradio as gr
-from modules import paths, script_callbacks, sd_models, sd_samplers, shared, extensions, devices, scripts
+from modules import paths, script_callbacks, sd_models, sd_samplers, shared, extensions, devices, scripts, ui_components
 import benchmark # pylint: disable=wrong-import-order
 
 
@@ -737,8 +737,8 @@ def on_ui_settings():
                 'system_info_metadata_fields': shared.OptionInfo(
                     DEFAULT_METADATA_FIELDS,
                     "System information to include in metadata",
-                    gr.Dropdown,
-                    {"choices": list(AVAILABLE_FIELDS.keys()), "multiselect": True},
+                    ui_components.DropdownMulti,
+                    {"choices": list(AVAILABLE_FIELDS.keys())},
                 ),
             },
         )
